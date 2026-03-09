@@ -1,0 +1,196 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0e0e0e;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 180, 50, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 100, 50, 0.04) 0%, transparent 50%);
+  font-family: 'Nunito', sans-serif;
+}
+
+.calculator {
+  width: 380px;
+  background: #1a1a1a;
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* DISPLAY */
+.display {
+  background: #111;
+  border-radius: 18px;
+  padding: 20px 24px 16px;
+  margin-bottom: 20px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.expression {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.3);
+  min-height: 22px;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+  word-break: break-all;
+  text-align: right;
+}
+
+.result {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 52px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transition: font-size 0.15s ease;
+  word-break: break-all;
+  text-align: right;
+}
+
+.result.shrink {
+  font-size: 36px;
+}
+
+.result.smaller {
+  font-size: 26px;
+}
+
+/* BUTTON GRID */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  height: 76px;
+  border: none;
+  border-radius: 18px;
+  font-size: 22px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.1s ease,
+    background 0.1s ease;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity 0.15s ease;
+}
+
+.btn:active::after {
+  opacity: 0.08;
+}
+
+.btn:active {
+  transform: scale(0.94);
+}
+
+/* Number buttons */
+.btn-number {
+  background: #2c2c2c;
+  color: #f0f0f0;
+  box-shadow:
+    0 4px 0 #181818,
+    0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-number:hover {
+  background: #333;
+  box-shadow: 0 5px 0 #181818, 0 7px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Utility buttons (AC, +/-, %) */
+.btn-utility {
+  background: #3a3a3a;
+  color: #d0d0d0;
+  box-shadow:
+    0 4px 0 #1e1e1e,
+    0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-utility:hover {
+  background: #444;
+}
+
+/* Operator buttons */
+.btn-operator {
+  background: linear-gradient(145deg, #ff9f3a, #ff7b00);
+  color: #fff;
+  font-size: 26px;
+  box-shadow:
+    0 4px 0 #b85800,
+    0 6px 16px rgba(255, 130, 0, 0.3);
+}
+
+.btn-operator:hover {
+  background: linear-gradient(145deg, #ffb055, #ff8c1a);
+  box-shadow: 0 5px 0 #b85800, 0 8px 20px rgba(255, 130, 0, 0.4);
+}
+
+.btn-operator.active {
+  background: #fff;
+  color: #ff7b00;
+  box-shadow: 0 4px 0 #aaa, 0 6px 16px rgba(255, 130, 0, 0.2);
+}
+
+/* Equals button */
+.btn-equals {
+  background: linear-gradient(145deg, #ff9f3a, #ff7b00);
+  color: #fff;
+  font-size: 26px;
+  box-shadow:
+    0 4px 0 #b85800,
+    0 6px 16px rgba(255, 130, 0, 0.3);
+}
+
+.btn-equals:hover {
+  background: linear-gradient(145deg, #ffb055, #ff8c1a);
+  box-shadow: 0 5px 0 #b85800, 0 8px 20px rgba(255, 130, 0, 0.4);
+}
+
+/* Wide zero button */
+.btn-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 28px;
+}
+
+/* Keyboard active flash */
+.btn.key-flash {
+  transform: scale(0.94);
+  opacity: 0.8;
+}
